@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediClaim Solutions - Professional Medical Billing Services USA & Canada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #00b894;
+            --accent-color: #fd79a8;
+            --dark-blue: #003d82;
+            --light-gray: #f8f9fa;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: white;
+            color: var(--primary-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,102,204,0.95) 0%, rgba(0,61,130,0.95) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230066cc" width="1200" height="600"/><circle cx="100" cy="100" r="80" fill="%23ffffff" opacity="0.1"/><circle cx="300" cy="450" r="120" fill="%23ffffff" opacity="0.1"/><circle cx="900" cy="200" r="100" fill="%23ffffff" opacity="0.1"/><circle cx="1100" cy="500" r="90" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 180px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: var(--secondary-color);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            background: white;
+            padding: 40px 2rem;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+        }
+
+        .trust-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .trust-item {
+            text-align: center;
+        }
+
+        .trust-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .trust-item p {
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--light-gray);
+            padding: 80px 2rem;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .stat-box .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .stat-box p {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #636e72;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            color: #636e72;
+        }
+
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Process Section */
+        .process {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 80px 2rem;
+        }
+
+        .process-steps {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .step:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Business Model Section */
+        .business-model {
+            padding: 80px 2rem;
+            background: var(--light-gray);
+        }
+
+        .model-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border-top-color: var(--secondary-color);
+            position: relative;
+        }
+
+        .pricing-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .pricing-card h3 {
+            color: var(--dark-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .price-note {
+            color: #636e72;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .revenue-projection {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Resources Section */
+        .resources {
+            padding: 80px 2rem;
+        }
+
+        .resources-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .resource-category {
+            background: white;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .resource-category h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-blue) 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--light-gray);
+        }
+
+        .total-row {
+            background: #fff3cd;
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0,184,148,0.1) 0%, rgba(0,102,204,0.1) 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+            margin-top: 2rem;
+        }
+
+        .highlight-box h4 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            background: white;
+            padding: 80px 2rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px;
+            background: var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            background: var(--light-gray);
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-blue) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, var(--secondary-color) 0%, var(--secondary-color) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 90%;
+            padding: 0 5px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🏥</div>
+                <span>MediClaim Solutions</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Professional Medical Billing Services</h1>
+        <p class="subtitle">Maximize Your Revenue, Minimize Your Hassle</p>
+        <p>End-to-End Revenue Cycle Management for Healthcare Providers Across USA & Canada. From Patient Verification to Payment Collection - We Handle Everything!</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="cta-button">Get Free Consultation</a>
+            <a href="#pricing" class="cta-button secondary">View Pricing</a>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="trust-content">
+            <div class="trust-item">
+                <div class="icon">✓</div>
+                <p>HIPAA Compliant</p>
+            </div>
+            <div class="trust-item">
+                <div class="icon">🛡️</div>
+                <p>Fully Secure</p>
+            </div>
+            <div class="trust-item">
+                <div class="icon">📊</div>
+                <p>98% Clean Claims</p>
+            </div>
+            <div class="trust-item">
+                <div class="icon">⚡</div>
+                <p>Fast Turnaround</p>
+            </div>
+            <div class="trust-item">
+                <div class="icon">💰</div>
+                <p>Increased Revenue</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-icon">📈</div>
+                <h3>98%+</h3>
+                <p>First Pass Acceptance Rate</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">💵</div>
+                <h3>30%</h3>
+                <p>Average Revenue Increase</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">⏱️</div>
+                <h3>24-48h</h3>
+                <p>Claim Submission Time</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">🎯</div>
+                <h3>95%+</h3>
+                <p>Collection Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2>Comprehensive Medical Billing Services</h2>
+            <p>Complete Revenue Cycle Management From A to Z</p>
+        </div>
+        <div class="service-grid">
+            <div class="service-card">
+                <span class="service-icon">👤</span>
+                <h3>Patient Registration & Verification</h3>
+                <ul>
+                    <li>Demographics collection & entry</li>
+                    <li>Insurance eligibility verification</li>
+                    <li>Benefits verification</li>
+                    <li>Prior authorization requests</li>
+                    <li>Co-pay and deductible calculation</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📋</span>
+                <h3>Medical Coding</h3>
+                <ul>
+                    <li>ICD-10 diagnosis coding</li>
+                    <li>CPT procedure coding</li>
+                    <li>HCPCS coding</li>
+                    <li>Modifier application</li>
+                    <li>Code validation & scrubbing</li>
+                    <li>Compliance audit</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📄</span>
+                <h3>Claims Management</h3>
+                <ul>
+                    <li>Electronic claim submission (EDI)</li>
+                    <li>Paper claims processing</li>
+                    <li>Real-time claim tracking</li>
+                    <li>Rejection resolution</li>
+                    <li>Claim status monitoring</li>
+                    <li>Claim resubmission</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">💰</span>
+                <h3>Accounts Receivable (AR)</h3>
+                <ul>
+                    <li>Payment posting</li>
+                    <li>EOB processing</li>
+                    <li>Denial management</li>
+                    <li>Appeals & resubmissions</li>
+                    <li>AR follow-up (30/60/90/120 days)</li>
+                    <li>Bad debt collections</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">✅</span>
+                <h3>Credentialing Services</h3>
+                <ul>
+                    <li>Provider enrollment</li>
+                    <li>CAQH profile management</li>
+                    <li>Insurance panel enrollment</li>
+                    <li>License tracking</li>
+                    <li>Re-credentialing management</li>
+                    <li>Provider database updates</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📊</span>
+                <h3>Reporting & Analytics</h3>
+                <ul>
+                    <li>Monthly financial reports</li>
+                    <li>Collection analysis</li>
+                    <li>Denial trend reports</li>
+                    <li>Practice performance metrics</li>
+                    <li>Custom reporting</li>
+                    <li>KPI dashboards</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📞</span>
+                <h3>Patient Billing Support</h3>
+                <ul>
+                    <li>Patient statements</li>
+                    <li>Payment plan setup</li>
+                    <li>Patient inquiries handling</li>
+                    <li>Payment processing</li>
+                    <li>Balance follow-up</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🔍</span>
+                <h3>Compliance & Audit</h3>
+                <ul>
+                    <li>HIPAA compliance monitoring</li>
+                    <li>Coding audits</li>
+                    <li>Documentation review</li>
+                    <li>Regulatory updates</li>
+                    <li>Quality assurance checks</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process">
+        <div class="section-header">
+            <h2>Our Streamlined Process</h2>
+            <p>Simple, Efficient, and Result-Oriented</p>
+        </div>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Patient Check-In</h3>
+                <p>Verify insurance, collect demographics, check eligibility in real-time</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Medical Coding</h3>
+                <p>Accurate ICD-10, CPT, and HCPCS coding by certified professionals</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Claim Scrubbing</h3>
+                <p>Validate codes, check for errors, ensure clean claim submission</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Claim Submission</h3>
+                <p>Electronic filing to clearinghouse within 24-48 hours</p>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3>Payment Posting</h3>
+                <p>Post payments, EOBs, and track outstanding balances</p>
+            </div>
+            <div class="step">
+                <div class="step-number">6</div>
+                <h3>Denial Management</h3>
+                <p>Analyze denials, file appeals, resubmit corrected claims</p>
+            </div>
+            <div class="step">
+                <div class="step-number">7</div>
+                <h3>AR Follow-Up</h3>
+                <p>Aggressive follow-up on unpaid claims and outstanding balances</p>
+            </div>
+            <div class="step">
+                <div class="step-number">8</div>
+                <h3>Reporting</h3>
+                <p>Monthly reports with detailed analytics and insights</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model / Pricing Section -->
+    <section id="pricing" class="business-model">
+        <div class="model-container">
+            <div class="section-header">
+                <h2>Flexible Pricing Models</h2>
+                <p>Choose the Plan That Works Best for Your Practice</p>
+            </div>
+
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Percentage-Based</h3>
+                    <div class="price">6-8%</div>
+                    <p class="price-note">of collections</p>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            No upfront costs
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Pay only on collections
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Performance-based
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Best for new practices
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Hybrid Model</h3>
+                    <div class="price">$1,000</div>
+                    <p class="price-note">+ 4-5% of collections</p>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Fixed base + variable
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Predictable monthly cost
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Lower percentage rate
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Most popular choice
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Per Claim</h3>
+                    <div class="price">$3-8</div>
+                    <p class="price-note">per claim submitted</p>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Transparent pricing
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Based on claim volume
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Fixed cost per service
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary-color); font-weight: bold;">✓</span>
+                            Good for high-volume
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="revenue-projection">
+                <h3 style="color: var(--dark-blue); margin-bottom: 1.5rem; font-size: 1.8rem;">Revenue Projection Examples</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Practice Size</th>
+                            <th>Monthly Collections</th>
+                            <th>Our Fee (7%)</th>
+                            <th>Your Net Increase*</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Small (1-3 providers)</td>
+                            <td>$50,000</td>
+                            <td>$3,500</td>
+                            <td>$12,000+</td>
+                        </tr>
+                        <tr>
+                            <td>Medium (4-8 providers)</td>
+                            <td>$150,000</td>
+                            <td>$10,500</td>
+                            <td>$35,000+</td>
+                        </tr>
+                        <tr>
+                            <td>Large (9+ providers)</td>
+                            <td>$300,000</td>
+                            <td>$21,000</td>
+                            <td>$70,000+</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; color: #636e72; font-size: 0.9rem;">*Average net increase after our fees, compared to in-house billing or previous billing company</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources">
+        <div class="resources-content">
+            <div class="section-header">
+                <h2>Required Resources & Investment</h2>
+                <p>Complete Breakdown to Start Your Medical Billing Business</p>
+            </div>
+            
+            <div class="resource-category">
+                <h3>👥 Team Structure - Phase 1 (Month 1-3)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Qty</th>
+                            <th>Monthly Cost (USD)</th>
+                            <th>Key Skills Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Medical Billing Manager</td>
+                            <td>1</td>
+                            <td>$1,200 - $1,800</td>
+                            <td>CPC/CCS certified, 5+ years experience, team leadership</td>
+                        </tr>
+                        <tr>
+                            <td>Medical Billers/Coders</td>
+                            <td>3-4</td>
+                            <td>$600 - $900 each</td>
+                            <td>ICD-10, CPT coding, clearinghouse knowledge, detail-oriented</td>
+                        </tr>
+                        <tr>
+                            <td>AR Specialists</td>
+                            <td>2</td>
+                            <td>$500 - $800 each</td>
+                            <td>Follow-up skills, denial management, payment posting</td>
+                        </tr>
+                        <tr>
+                            <td>Credentialing Specialist</td>
+                            <td>1</td>
+                            <td>$700 - $1,000</td>
+                            <td>CAQH, provider enrollment, insurance knowledge</td>
+                        </tr>
+                        <tr>
+                            <td>Quality Analyst</td>
+                            <td>1</td>
+                            <td>$500 - $700</td>
+                            <td>Audit experience, compliance knowledge, attention to detail</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2"><strong>Total Monthly Team Cost</strong></td>
+                            <td colspan="2"><strong>$4,700 - $8,600</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="resource-category">
+                <h3>💻 Software & Tools (Monthly Costs)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Software/Tool</th>
+                            <th>Monthly Cost</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Kareo / AdvancedMD</td>
+                            <td>$400 - $600</td>
+                            <td>Practice management system</td>
+                        </tr>
+                        <tr>
+                            <td>Change Healthcare / Availity</td>
+                            <td>$150 - $300</td>
+                            <td>Clearinghouse for claim submission</td>
+                        </tr>
+                        <tr>
+                            <td>AAPC / AHIMA Membership</td>
+                            <td>$100 - $200</td>
+                            <td>Coding resources & updates</td>
+                        </tr>
+                        <tr>
+                            <td>Encoder Software</td>
+                            <td>$100 - $200</td>
+                            <td>Medical coding assistance</td>
+                        </tr>
+                        <tr>
+                            <td>CRM (HubSpot/Salesforce)</td>
+                            <td>$50 - $100</td>
+                            <td>Client relationship management</td>
+                        </tr>
+                        <tr>
+                            <td>VoIP Phone System</td>
+                            <td>$100 - $200</td>
+                            <td>Business communications</td>
+                        </tr>
+                        <tr>
+                            <td>HIPAA Compliant Hosting</td>
+                            <td>$200 - $400</td>
+                            <td>Secure data storage</td>
+                        </tr>
+                        <tr>
+                            <td>Backup & Security</td>
+                            <td>$50 - $100</td>
+                            <td>Data backup and security</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total Monthly Software</strong></td>
+                            <td colspan="2"><strong>$1,150 - $2,100</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="resource-category">
+                <h3>⚖️ Legal & Compliance (One-time + Annual)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Requirement</th>
+                            <th>Cost</th>
+                            <th>Frequency</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Business Registration (LLC/Corp)</td>
+                            <td>$500 - $1,000</td>
+                            <td>One-time</td>
+                            <td>State filing fees</td>
+                        </tr>
+                        <tr>
+                            <td>HIPAA Compliance Setup</td>
+                            <td>$2,000 - $5,000</td>
+                            <td>One-time</td>
+                            <td>Policies, training, risk assessment</td>
+                        </tr>
+                        <tr>
+                            <td>Business Associate Agreements</td>
+                            <td>$500 - $1,000</td>
+                            <td>One-time</td>
+                            <td>Legal contract templates</td>
+                        </tr>
+                        <tr>
+                            <td>Professional Liability Insurance</td>
+                            <td>$1,500 - $3,000</td>
+                            <td>Annual</td>
+                            <td>E&O coverage</td>
+                        </tr>
+                        <tr>
+                            <td>Cyber Liability Insurance</td>
+                            <td>$1,000 - $2,500</td>
+                            <td>Annual</td>
+                            <td>Data breach protection</td>
+                        </tr>
+                        <tr>
+                            <td>Legal Consultation</td>
+                            <td>$2,000 - $4,000</td>
+                            <td>One-time</td>
+                            <td>Contract review, compliance</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2"><strong>Total Initial Legal/Compliance</strong></td>
+                            <td colspan="2"><strong>$7,500 - $16,500</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="resource-category">
+                <h3>🖥️ Office Setup (One-time Investment)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Cost</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Computers/Laptops</td>
+                            <td>7-8</td>
+                            <td>$4,000 - $6,000</td>
+                            <td>Good specs for PM software</td>
+                        </tr>
+                        <tr>
+                            <td>Dual Monitors</td>
+                            <td>7-8</td>
+                            <td>$1,000 - $1,500</td>
+                            <td>Increase productivity</td>
+                        </tr>
+                        <tr>
+                            <td>Headsets with Mic</td>
+                            <td>8</td>
+                            <td>$400 - $600</td>
+                            <td>For phone calls</td>
+                        </tr>
+                        <tr>
+                            <td>Office Furniture</td>
+                            <td>-</td>
+                            <td>$1,500 - $3,000</td>
+                            <td>Desks, chairs, storage</td>
+                        </tr>
+                        <tr>
+                            <td>High-Speed Internet</td>
+                            <td>-</td>
+                            <td>$100/month</td>
+                            <td>Business fiber connection</td>
+                        </tr>
+                        <tr>
+                            <td>Office Space (optional)</td>
+                            <td>-</td>
+                            <td>$800 - $2,000/month</td>
+                            <td>Can start remote</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2"><strong>Total Office Setup</strong></td>
+                            <td colspan="2"><strong>$6,900 - $11,100</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="resource-category">
+                <h3>🎓 Required Certifications & Training</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Certification</th>
+                            <th>Cost</th>
+                            <th>Who Needs It</th>
+                            <th>Validity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CPC (Certified Professional Coder)</td>
+                            <td>$400 - $600</td>
+                            <td>Medical Billers/Coders</td>
+                            <td>2 years (renewal required)</td>
+                        </tr>
+                        <tr>
+                            <td>CCS (Certified Coding Specialist)</td>
+                            <td>$400 - $600</td>
+                            <td>Senior coders</td>
+                            <td>2 years</td>
+                        </tr>
+                        <tr>
+                            <td>CPMA (Certified Professional Medical Auditor)</td>
+                            <td>$450 - $650</td>
+                            <td>Quality Analyst</td>
+                            <td>2 years</td>
+                        </tr>
+                        <tr>
+                            <td>HIPAA Training & Certification</td>
+                            <td>$200 - $500</td>
+                            <td>All team members</td>
+                            <td>Annual renewal</td>
+                        </tr>
+                        <tr>
+                            <td>ICD-10 Training</td>
+                            <td>$200 - $400</td>
+                            <td>Billers/Coders</td>
+                            <td>One-time</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="highlight-box">
+                <h4>💰 Complete Investment Summary</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>One-time Setup Costs (Legal, Office, Certifications)</td>
+                            <td>$14,400 - $27,600</td>
+                        </tr>
+                        <tr>
+                            <td>Monthly Operating Costs (Team + Software)</td>
+                            <td>$5,850 - $10,700</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total First 3 Months Investment</strong></td>
+                            <td><strong class="highlight">$32,000 - $60,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; color: var(--text-dark);">
+                    <strong>Expected Break-even:</strong> 4-6 months with 3-5 clients<br>
+                    <strong>Profit Potential (Year 1):</strong> $150,000 - $300,000 with 10-15 clients
+                </p>
+            </div>
+
+            <div class="resource-category">
+                <h3>📈 Revenue Growth Timeline</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Clients</th>
+                            <th>Avg Monthly Collections</th>
+                            <th>Your Revenue (7%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Month 1-3 (Setup & Testing)</td>
+                            <td>1-2</td>
+                            <td>$50,000 - $100,000</td>
+                            <td>$3,500 - $7,000</td>
+                        </tr>
+                        <tr>
+                            <td>Month 4-6 (Growth)</td>
+                            <td>3-5</td>
+                            <td>$150,000 - $250,000</td>
+                            <td>$10,500 - $17,500</td>
+                        </tr>
+                        <tr>
+                            <td>Month 7-12 (Scale)</td>
+                            <td>8-12</td>
+                            <td>$400,000 - $600,000</td>
+                            <td>$28,000 - $42,000</td>
+                        </tr>
+                        <tr>
+                            <td>Year 2+</td>
+                            <td>15-25</td>
+                            <td>$750,000 - $1,250,000</td>
+                            <td>$52,500 - $87,500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="section-header">
+            <h2>Why Choose MediClaim Solutions?</h2>
+            <p>We're More Than Just a Billing Company</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>98% Clean Claims Rate</h3>
+                <p>Industry-leading first-pass acceptance rate means faster payments</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>HIPAA Compliant</h3>
+                <p>Bank-level security, encrypted systems, BAA in place</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍⚕️</div>
+                <h3>Certified Experts</h3>
+                <p>CPC, CCS certified billers and coders with 5+ years experience</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>Dedicated Support</h3>
+                <p>Each practice gets a dedicated account manager</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💵</div>
+                <h3>Increase Revenue 30%</h3>
+                <p>Average practice sees 30% increase in collections</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Quick Turnaround</h3>
+                <p>Claims submitted within 24-48 hours of service</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Transparent Reporting</h3>
+                <p>Real-time dashboards and detailed monthly reports</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Denial Management</h3>
+                <p>Aggressive follow-up brings denial rate below 5%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <div class="section-header">
+                <h2>Ready to Boost Your Revenue?</h2>
+                <p>Get a Free Practice Analysis & Consultation</p>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Dr. John Smith">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="doctor@practice.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="practice">Practice Name</label>
+                            <input type="text" id="practice" name="practice" placeholder="ABC Medical Center">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="specialty">Specialty *</label>
+                            <select id="specialty" name="specialty" required>
+                                <option value="">Select Specialty</option>
+                                <option value="family">Family Medicine</option>
+                                <option value="internal">Internal Medicine</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="psychiatry">Psychiatry</option>
+                                <option value="ob-gyn">OB/GYN</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="providers">Number of Providers *</label>
+                            <select id="providers" name="providers" required>
+                                <option value="">Select</option>
+                                <option value="1-2">1-2 Providers</option>
+                                <option value="3-5">3-5 Providers</option>
+                                <option value="6-10">6-10 Providers</option>
+                                <option value="11+">11+ Providers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">I'm interested in: *</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Select an option</option>
+                            <option value="services">Using Your Billing Services</option>
+                            <option value="starting">Starting My Own Billing Business</option>
+                            <option value="partnership">Partnership Opportunities</option>
+                            <option value="consultation">Free Practice Analysis</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Tell Us About Your Practice</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Current billing challenges, monthly claims volume, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Get Free Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem; font-size: 2rem;">
+                <div class="logo-icon">🏥</div>
+                <span>MediClaim Solutions</span>
+            </div>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#resources">Resources</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2024 MediClaim Solutions. All rights reserved.</p>
+            <p>HIPAA Compliant Medical Billing Services for USA & Canada</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                Professional Revenue Cycle Management | Maximize Collections | Minimize Denials
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission with Validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                practice: document.getElementById('practice').value,
+                specialty: document.getElementById('specialty').value,
+                providers: document.getElementById('providers').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value
+            };
+
+            // Validate required fields
+            if (!formData.name || !formData.phone || !formData.email || !formData.specialty || !formData.providers || !formData.interest) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+
+            // Here you would send to backend
+            console.log('Form submitted:', formData);
+            
+            // Show success message
+            alert('Thank you for your interest! Our team will contact you within 24 hours to discuss your practice needs and schedule a free consultation.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.stat-box, .service-card, .step, .feature-card, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Counter Animation for Stats
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.dataset.suffix || '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.dataset.suffix || '');
+                }
+            }, 20);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-box h3');
+                    counters.forEach(counter => {
+                        const text = counter.textContent;
+                        const number = parseInt(text.replace(/[^0-9]/g, ''));
+                        if (number) {
+                            counter.dataset.suffix = text.replace(/[0-9]/g, '');
+                            animateCounter(counter, number);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
